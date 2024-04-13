@@ -109,7 +109,7 @@ exec /usr/bin/qemu-system-aarch64 \
     -echr 0x14 \
     `# do not touch these` \
     --accel ${ACCEL} \
-    -M virt \
+    -M virt,virtualization=off,highmem=off,secure=off \
     -m ${GUEST_MEMSZ}m \
     `# virtio-blk device for guest rootfs` \
     -device virtio-blk-pci,drive=drive0,id=virtblk0${GUEST_DEV_ARGS_APPEND} \
