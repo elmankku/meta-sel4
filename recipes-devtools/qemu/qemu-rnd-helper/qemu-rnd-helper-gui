@@ -34,7 +34,7 @@ GUEST_VRAM=16777216
 
 # Default display options
 GUEST_DISPLAY="${GUEST_DISPLAY:--display sdl,gl=on}"
-GUEST_DISPLAY_DEVICE="${GUEST_DISPLAY_DEVICE:--device virtio-gpu-pci,virgl=on,max_hostmem=$GUEST_VRAM,xres=$xres,yres=$yres}"
+GUEST_DISPLAY_DEVICE="${GUEST_DISPLAY_DEVICE:--device virtio-gpu-gl-pci,max_hostmem=$GUEST_VRAM,xres=$xres,yres=$yres}"
 # Default misc display arguments
 GUEST_DISPLAY_ARGS="${GUEST_DISPLAY_ARGS:--full-screen}"
 
