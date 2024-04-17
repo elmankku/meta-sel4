@@ -25,3 +25,5 @@ EOF
 ROOTFS_POSTPROCESS_COMMAND:append = " \
 	add_qemu_share; \
 	"
+
+QB_GRAPHICS = "-device virtio-gpu-gl-pci"

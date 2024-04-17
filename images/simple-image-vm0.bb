@@ -28,3 +28,7 @@ remove_eth0_autoconfig() {
 ROOTFS_POSTPROCESS_COMMAND:append = " \
     remove_eth0_autoconfig; \
 "
+
+QB_MEM = "-m 768"
+QB_MACHINE = "-machine virt,virtualization=on,highmem=off,secure=off"
+QB_GRAPHICS = "-device virtio-gpu-gl-pci"
