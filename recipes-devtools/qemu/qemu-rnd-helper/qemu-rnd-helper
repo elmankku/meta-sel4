@@ -17,7 +17,7 @@ fi
 export VMID
 
 # rootfs for guest
-GUEST_IMG="${GUEST_IMG:-/var/lib/virt/images/user-vm.qcow2}"
+GUEST_IMG="${GUEST_IMG:-/var/lib/virt/images/simple-vm1.qcow2}"
 # directory shared to guest
 GUEST_SHARED="${GUEST_SHARED:-$HOME/.local/share/virt/shared}"
 mkdir -p "$GUEST_SHARED"
