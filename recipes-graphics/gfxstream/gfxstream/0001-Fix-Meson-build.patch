@@ -1,0 +1,27 @@
+From 519752701ac990727cdad205f85eb7d46a40899e Mon Sep 17 00:00:00 2001
+From: Hannu Lyytinen <hlyytine@gmail.com>
+Date: Wed, 17 Apr 2024 19:02:29 +0300
+Subject: [PATCH] Fix Meson build
+
+Signed-off-by: Hannu Lyytinen <hlyytine@gmail.com>
+---
+ host/gl/glestranslator/GLcommon/TextureData.cpp | 0
+ host/vulkan/meson.build                         | 1 +
+ 2 files changed, 1 insertion(+)
+ mode change 100755 => 100644 host/gl/glestranslator/GLcommon/TextureData.cpp
+
+diff --git a/host/gl/glestranslator/GLcommon/TextureData.cpp b/host/gl/glestranslator/GLcommon/TextureData.cpp
+old mode 100755
+new mode 100644
+diff --git a/host/vulkan/meson.build b/host/vulkan/meson.build
+index 5ecfaed0..aa9b1216 100644
+--- a/host/vulkan/meson.build
++++ b/host/vulkan/meson.build
+@@ -25,6 +25,7 @@ files_lib_vulkan_server = files(
+   'VkDecoderGlobalState.cpp',
+   'VkDecoderSnapshot.cpp',
+   'VkDecoderSnapshotUtils.cpp',
++  'VkEmulatedPhysicalDeviceMemory.cpp',
+   'VkFormatUtils.cpp',
+   'VkReconstruction.cpp',
+   'VulkanDispatch.cpp',

@@ -116,6 +116,8 @@ exec /usr/bin/qemu-system-aarch64 \
     -drive format=qcow2,file=${GUEST_IMG},if=none,id=drive0 \
     `# share directory to guest over 9P` \
     -virtfs local,path=${GUEST_SHARED},mount_tag=shared,security_model=mapped-xattr \
+    `# rutabaga` \
+    -device virtio-gpu-rutabaga-pci,gfxstream-vulkan=on,cross-domain=on,hostmem=256M${VIRTIO_MODERN_ARGS}${GUEST_DEV_ARGS_APPEND} \
     `# debug messages, use monitor to read them` \
     -chardev ringbuf,id=debug,size=64K \
     `# enable multiplexer on stdio to have both guest and monitor` \
