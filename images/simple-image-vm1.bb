@@ -3,9 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 require recipes-core/images/core-image-minimal.bb
-inherit image-hostname vm-image-features vm-guest-image
-
-SUMMARY = "simple vm1"
+inherit vm-guest-image image-hostname
 
 IMAGE_ROOTFS_EXTRA_SPACE = "131072"
 
@@ -13,9 +11,6 @@ IMAGE_FEATURES += " \
     benchmark \
     gui-benchmark \
     "
-
-export IMAGE_BASENAME = "simple-image-vm1"
-export VM_IMAGE_HOSTNAME = "simple-vm1"
 
 add_qemu_share() {
     mkdir -p ${IMAGE_ROOTFS}/mnt/shared

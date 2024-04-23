@@ -3,9 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 require recipes-graphics/images/core-image-weston.bb
-inherit image-hostname vm-image-features vm-guest-images-install
-
-SUMMARY = "simple vm0"
+inherit vm-image image-hostname vm-guest-images-install
 
 IMAGE_INSTALL:append = " \
     ${@bb.utils.contains("MACHINE_FEATURES", "pci", "pciutils", "", d)} \
@@ -17,10 +15,6 @@ IMAGE_FEATURES += " \
     gui-benchmark \
     benchmark \
     "
-
-export IMAGE_BASENAME = "simple-image-vm0"
-
-export VM_IMAGE_HOSTNAME = "simple-vm0"
 
 VM_GUEST_IMAGES ?= " \
     simple-image-vm1 \
