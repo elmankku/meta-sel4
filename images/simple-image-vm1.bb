@@ -22,8 +22,8 @@ shared /mnt/shared    9p      trans=virtio,version=9p2000.L   0 0
 EOF
 }
 
-ROOTFS_POSTPROCESS_COMMAND:append = " \
-	add_qemu_share; \
-	"
+# ROOTFS_POSTPROCESS_COMMAND:append = " \
+# 	add_qemu_share; \
+# 	"
 
 QB_GRAPHICS = "-device virtio-gpu-gl-pci"
