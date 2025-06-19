@@ -17,6 +17,8 @@ IMAGE_FEATURES += " \
     benchmark \
     "
 
+IMAGE_INSTALL += "greens"
+
 export IMAGE_BASENAME = "vm-image-driver"
 
 export VM_IMAGE_HOSTNAME = "driver-vm"
