@@ -5,6 +5,11 @@ mount -t proc none /proc
 mount -t devtmpfs none /dev
 modprobe tun
 
+if grep -q "rd.break" /proc/cmdline; then
+	echo "Entering initramfs shell"
+	exec /bin/sh
+fi
+
 brctl addbr br0
 ip addr flush dev eth0
 brctl addif br0 eth0
