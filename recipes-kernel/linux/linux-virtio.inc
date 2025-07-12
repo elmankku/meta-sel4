@@ -10,4 +10,6 @@ SRC_URI += " \
     file://pstore.cfg \
     file://swiotlb.cfg \
     file://tap.cfg \
+    file://serial-pci.cfg \
+    file://debug.cfg \
 "
