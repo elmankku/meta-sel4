@@ -5,6 +5,9 @@ QEMU_SEL4_DEPS:class-target = "kernel-module-sel4-virt"
 DEPENDS += "${QEMU_SEL4_DEPS}"
 
 PACKAGECONFIG[sel4] = "--enable-sel4,--disable-sel4,,"
+PACKAGECONFIG[vhost-user] = "--enable-vhost-user,--disable-vhost-user,,"
+PACKAGECONFIG[vhost-user-blk] = "--enable-vhost-user-blk-server,--disable-vhost-user-blk-server,,"
+
 PACKAGECONFIG:class-target = " \
     fdt \
     pie \
@@ -13,6 +16,8 @@ PACKAGECONFIG:class-target = " \
     virtfs \
     sdl \
     vhost \
+    vhost-user \
+    vhost-user-blk \
     ${@bb.utils.contains('DISTRO_FEATURES', 'opengl', 'virglrenderer epoxy', '', d)} \
 "
 
