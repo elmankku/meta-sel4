@@ -1,14 +1,40 @@
 #! /bin/sh
 
-mkdir /proc
-mount -t proc none /proc
-mount -t devtmpfs none /dev
-modprobe tun
+mkdir -p /proc /sys /run/lock /var/lock
+mount -t proc proc /proc
+mount -t devtmpfs devtmpfs /dev
+
+cmdline=$(tr ' ' '\n' < /proc/cmdline)
+bootarg() {
+	echo "$cmdline" | grep "$1" | cut -f2- -d'='
+}
 
 if grep -q "rd.break" /proc/cmdline; then
 	echo "Entering initramfs shell"
-	exec /bin/sh
+	/bin/sh
 fi
+
+if grep -q "rd.initramfs" /proc/cmdline; then
+	echo "Running initramfs init"
+	exec /sbin/init
+fi
+
+if grep -q "rd.iperf" /proc/cmdline; then
+	echo "Running iperf3 tests"
+	server="$(bootarg "rd.iperf=")"
+
+	udhcpc -i eth0
+	sleep 5
+
+	for i in $(seq 1 10); do
+		echo "TCP test: $i"
+		iperf3 -c "$server" -t 60 -O 10 >> iperf.log 2>&1
+	done
+
+	exec /sbin/init
+fi
+
+modprobe tun
 
 brctl addbr br0
 ip addr flush dev eth0
@@ -29,12 +55,6 @@ env > /udhcpc.env
 EOF
 chmod 755 /etc/udhcpc.d/60nfsroot
 udhcpc -i br0 -O rootpath
-
-cmdline=$(tr ' ' '\n' < /proc/cmdline)
-
-bootarg() {
-	echo "$cmdline" | grep "$1" | cut -f2- -d'='
-}
 
 root=$(bootarg "root=")
 

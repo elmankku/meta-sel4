@@ -18,6 +18,9 @@ IMAGE_FEATURES += " \
     "
 
 IMAGE_INSTALL += "greens"
+IMAGE_INSTALL += "ethtool"
+IMAGE_INSTALL += "openssh-ssh"
+IMAGE_INSTALL += "openssh-sshd"
 
 export IMAGE_BASENAME = "vm-image-driver"
 

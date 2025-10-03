@@ -13,12 +13,25 @@ RDEPENDS:${PN} += " \
     bridge-utils \
     tunctl \
     kernel-module-tun \
+    openssh-sshd \
+    iperf3 \
+    libgcc \
 "
 
 do_install:append() {
     install -m 0755 ${WORKDIR}/init ${D}
 }
 
+do_install:append() {
+        install -d ${D}/dev
+        mknod -m 622 ${D}/dev/console c 5 1
+        mknod -m 666 ${D}/dev/null c 1 3
+}
+
 FILES:${PN} = "\
     /init \
+"
+
+FILES:${PN} += "\
+    /dev \
 "

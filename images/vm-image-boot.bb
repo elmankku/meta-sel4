@@ -15,19 +15,18 @@ inherit image
 EXTRA_IMAGEDEPENDS = ""
 KERNELDEPMODDEPEND = ""
 
-IMAGE_INSTALL = " \
+IMAGE_INSTALL += " \
     bridge-initramfs-init \
+    iperf3 \
+    packagegroup-core-boot \
+    libgcc \
 "
 
-# Do not pollute the initrd image with rootfs features
-IMAGE_FEATURES = ""
+# Add image features for ssh
+IMAGE_FEATURES = "empty-root-password allow-empty-password allow-root-login"
 
 IMAGE_LINGUAS = ""
 
 FEED_DEPLOYDIR_BASE_URI = ""
-LDCONFIGDEPEND = ""
 IMAGE_ROOTFS_EXTRA_SPACE = "0"
-
-# disable runtime dependency on run-postinsts -> update-rc.d
-ROOTFS_BOOTSTRAP_INSTALL = ""
 
