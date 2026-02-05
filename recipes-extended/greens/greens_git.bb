@@ -9,14 +9,11 @@ DEPENDS += "kernel-module-sel4-virt"
 # bindings are generated with bindgen which depends on clang
 DEPENDS += "clang-native"
 
-SKIP_RECIPE[greens] ?= "${@bb.utils.contains('BBFILE_COLLECTIONS', 'clang-layer', '', 'Depends on clang-native from meta-clang which is not included', d)}"
-
 SRC_URI = "git://git@github.com/elmankku/greens;protocol=ssh;branch=main"
 SRC_URI += "file://0001-cargo-downgrade-lock-file-version.patch"
 SRCREV = "${AUTOREV}"
-S = "${WORKDIR}/git"
 
-SRC_URI += "git://github.com/rust-vmm/vm-virtio.git;protocol=https;nobranch=1;name=vm-virtio;destsuffix=vm-virtio"
+SRC_URI += "git://github.com/rust-vmm/vm-virtio.git;protocol=https;nobranch=1;name=vm-virtio;destsuffix=vm-virtio;type=git-dependency"
 SRCREV_FORMAT .= "_vm-virtio"
 SRCREV_vm-virtio = "ef53fb803aca6b4c1dcabf183748375d3f29ded4"
 
@@ -27,12 +24,15 @@ inherit cargo-update-recipe-crates
 
 include greens-crates.inc
 
-do_configure[postfuncs] += "fixup_manifest_paths"
-fixup_manifest_paths() {
-    bbwarn "patching ${CARGO_HOME}/config"
+do_configure[postfuncs] += "fix_vm_virtio_patch"
+fix_vm_virtio_patch() {
+	# Remove the incorrect auto-generated patch
+	sed -i '/\[patch\."https:\/\/github\.com\/rust-vmm\/vm-virtio\.git"\]/,/^$/d' ${CARGO_HOME}/config.toml
 
-    sed -i.bak "/^vm-virtio =/c\\
-virtio-bindings = { path = \"${WORKDIR}/vm-virtio/virtio-bindings\" }\\
-virtio-device = { path = \"${WORKDIR}/vm-virtio/virtio-device\" }\\
-virtio-queue = { path = \"${WORKDIR}/vm-virtio/virtio-queue\" }" ${CARGO_HOME}/config
+	cat <<- EOF >> ${CARGO_HOME}/config.toml
+	[patch."https://github.com/rust-vmm/vm-virtio"]
+	virtio-bindings = { path = "${UNPACKDIR}/vm-virtio/virtio-bindings" }
+	virtio-device = { path = "${UNPACKDIR}/vm-virtio/virtio-device" }
+	virtio-queue = { path = "${UNPACKDIR}/vm-virtio/virtio-queue" }
+	EOF
 }

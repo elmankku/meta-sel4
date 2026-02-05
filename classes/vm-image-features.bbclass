@@ -5,7 +5,7 @@
 inherit core-image
 
 FEATURE_PACKAGES_qemu-virtualization = "\
-    qemu \
+    qemu-sel4 \
     qemu-rnd-helper \
     qemu-rnd-helper-gui \
     kernel-module-vhost \

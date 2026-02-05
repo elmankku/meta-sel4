@@ -8,6 +8,8 @@ SRC_URI += " \
     file://init \
 "
 
+S = "${UNPACKDIR}"
+
 RDEPENDS:${PN} += " \
     busybox \
     bridge-utils \
@@ -19,7 +21,7 @@ RDEPENDS:${PN} += " \
 "
 
 do_install:append() {
-    install -m 0755 ${WORKDIR}/init ${D}
+    install -m 0755 ${S}/init ${D}
 }
 
 do_install:append() {

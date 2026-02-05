@@ -5,7 +5,6 @@
 SECTION = "x11"
 
 SRC_URI = "file://${XSESSIONFILE}"
-S = "${WORKDIR}"
 
 RDEPENDS:${PN} += " \
     mini-x-session \

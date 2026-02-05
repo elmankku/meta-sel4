@@ -8,8 +8,6 @@ inherit module
 SRC_URI = "git://github.com/elmankku/kmod-sel4-virt.git;protocol=https;branch=main"
 SRCREV = "${AUTOREV}"
 
-S = "${WORKDIR}/git"
-
 EXTRA_OEMAKE += "INSTALL_HDR_PATH=${D}"
 MODULES_INSTALL_TARGET = "modules_install headers_install"
 MODULE_NAME = "sel4_virt"

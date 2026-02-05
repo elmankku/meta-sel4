@@ -5,6 +5,7 @@ LICENSE = "CLOSED"
 SRC_URI += " \
     file://collect-traces.sh \
 "
+S = "${UNPACKDIR}"
 
 RDEPENDS:${PN} += " \
     sel4-trace-support \
@@ -12,7 +13,7 @@ RDEPENDS:${PN} += " \
 
 do_install:append() {
     install -d ${D}${bindir}
-    install -m 0755 ${WORKDIR}/collect-traces.sh ${D}${bindir}
+    install -m 0755 ${S}/collect-traces.sh ${D}${bindir}
 }
 
 FILES:${PN} = "\

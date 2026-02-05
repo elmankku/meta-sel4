@@ -14,7 +14,7 @@ SRC_URI = "\
     file://qemu-rnd-helper-gui \
     "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_configure() {
     :
@@ -27,8 +27,8 @@ do_compile() {
 do_install() {
     install -d ${D}${bindir}
     install -m 0755 \
-        ${WORKDIR}/qemu-rnd-helper \
-        ${WORKDIR}/qemu-rnd-helper-gui \
+        ${S}/qemu-rnd-helper \
+        ${S}/qemu-rnd-helper-gui \
         ${D}${bindir}
 }
 
@@ -37,7 +37,7 @@ PACKAGES = "${PN} ${PN}-gui"
 FILES:${PN} = "${bindir}/qemu-rnd-helper"
 RDEPENDS:${PN} = "\
     busybox \
-    qemu \
+    qemu-sel4 \
     "
 
 FILES:${PN}-gui = "${bindir}/qemu-rnd-helper-gui"

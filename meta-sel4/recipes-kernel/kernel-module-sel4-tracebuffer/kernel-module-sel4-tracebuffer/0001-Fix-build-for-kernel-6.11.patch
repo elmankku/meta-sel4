@@ -1,0 +1,67 @@
+From 5348d1348ac5a7ad601d23a887b122519c43516e Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Markku=20Ahvenj=C3=A4rvi?= <mankku@gmail.com>
+Date: Sat, 7 Feb 2026 00:15:50 +0200
+Subject: [PATCH] Fix build for kernel 6.11+
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Make sysfs functions static, cast seq_operations to void* for debugfs, and
+update platform_driver remove callback to void return type.
+
+Upstream-Status: Inactive-Upstream
+
+Signed-off-by: Markku Ahvenjärvi <mankku@gmail.com>
+---
+ sel4-tracebuffer.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/sel4-tracebuffer.c b/sel4-tracebuffer.c
+index c9a5de8..ddad021 100644
+--- a/sel4-tracebuffer.c
++++ b/sel4-tracebuffer.c
+@@ -208,7 +208,7 @@ static const struct file_operations trace_on_fops = {
+ 
+ static struct dentry *sel4_tracebuffer_dir;
+ 
+-void sel4_tracebuffer_register_sysfs(void)
++static void sel4_tracebuffer_register_sysfs(void)
+ {
+ 	sel4_tracebuffer_dir = debugfs_create_dir("sel4_tracebuffer", NULL);
+ 
+@@ -216,12 +216,12 @@ void sel4_tracebuffer_register_sysfs(void)
+ 	 * trace -- txt data
+ 	 */
+ 	debugfs_create_file("trace", 0444, sel4_tracebuffer_dir,
+-			    &sel4_tracebuffer_seq_ops, &trace_fops);
++			    (void *)&sel4_tracebuffer_seq_ops, &trace_fops);
+ 	/*
+ 	 * tracedata -- binary data
+ 	 */
+ 	debugfs_create_file("tracedata", 0444, sel4_tracebuffer_dir,
+-			    &sel4_trace_data_seq_ops, &trace_data_fops);
++			    (void *)&sel4_trace_data_seq_ops, &trace_data_fops);
+ 
+ 	/*
+ 	 * trace_on -- trace on (1) / trace off (0)
+@@ -232,7 +232,7 @@ void sel4_tracebuffer_register_sysfs(void)
+ 	mutex_init(&pdata_local.mutex);
+ }
+ 
+-void sel4_tracebuffer_unregister_sysfs(void)
++static void sel4_tracebuffer_unregister_sysfs(void)
+ {
+ 	debugfs_remove_recursive(sel4_tracebuffer_dir);
+ }
+@@ -380,10 +380,9 @@ static int sel4_tracebuffer_probe(struct platform_device *pdev)
+ 	return err;
+ }
+ 
+-static int sel4_tracebuffer_remove(struct platform_device *pdev)
++static void sel4_tracebuffer_remove(struct platform_device *pdev)
+ {
+ 	sel4_tracebuffer_unregister_sysfs();
+-	return 0;
+ }
+ 
+ static const struct of_device_id dt_match[] = {

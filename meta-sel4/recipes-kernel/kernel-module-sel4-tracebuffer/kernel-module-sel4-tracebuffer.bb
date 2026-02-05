@@ -7,12 +7,12 @@ DEPENDS += " kernel-sel4-support "
 
 inherit module
 
-SRC_URI = "git://github.com/tiiuae/kmod-sel4-tracebuffer.git;protocol=https;branch=main"
+SRC_URI = "git://github.com/tiiuae/kmod-sel4-tracebuffer.git;protocol=https;branch=main \
+           file://0001-Fix-build-for-kernel-6.11.patch \
+           "
 SRCREV = "${AUTOREV}"
 
-S = "${WORKDIR}/git"
-
-EXTRA_OEMAKE += "EXTRA_CFLAGS=-I${STAGING_DIR_TARGET}${includedir}"
+EXTRA_OEMAKE += "KCFLAGS=-I${STAGING_INCDIR}"
 
 MODULES_INSTALL_TARGET = "modules_install"
 MODULE_NAME = "sel4-tracebuffer"

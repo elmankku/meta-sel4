@@ -10,6 +10,8 @@ SRC_URI += " \
     file://screenrc-drivervm \
 "
 
+S = "${UNPACKDIR}"
+
 RDEPENDS:${PN} += " \
     e2fsprogs-mke2fs \
     fio \
@@ -18,13 +20,13 @@ RDEPENDS:${PN} += " \
 
 do_install:append() {
     install -d ${D}${bindir}
-    install -m 0755 ${WORKDIR}/iperf3-benchmark ${D}${bindir}
-    install -m 0755 ${WORKDIR}/fio-benchmark ${D}${bindir}
-    install -m 0755 ${WORKDIR}/console-stress-test ${D}${bindir}
+    install -m 0755 ${S}/iperf3-benchmark ${D}${bindir}
+    install -m 0755 ${S}/fio-benchmark ${D}${bindir}
+    install -m 0755 ${S}/console-stress-test ${D}${bindir}
 
     install -d ${D}/home/root
-    install -m 0755 ${WORKDIR}/screenrc-uservm ${D}/home/root
-    install -m 0755 ${WORKDIR}/screenrc-drivervm ${D}/home/root
+    install -m 0755 ${S}/screenrc-uservm ${D}/home/root
+    install -m 0755 ${S}/screenrc-drivervm ${D}/home/root
 }
 
 FILES:${PN} = "\
