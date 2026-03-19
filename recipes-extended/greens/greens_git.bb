@@ -15,7 +15,7 @@ SRCREV = "${AUTOREV}"
 
 SRC_URI += "git://github.com/rust-vmm/vm-virtio.git;protocol=https;nobranch=1;name=vm-virtio;destsuffix=vm-virtio;type=git-dependency"
 SRCREV_FORMAT .= "_vm-virtio"
-SRCREV_vm-virtio = "ef53fb803aca6b4c1dcabf183748375d3f29ded4"
+SRCREV_vm-virtio = "ec17cad1c79e0525647914b33bd9238f6f509471"
 
 export SEL4_VIRT_HEADERS_PATH = "${STAGING_INCDIR}"
 
